@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>价格行为大纲 1–52 · 简练版</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --bg-color: #f1f5f9;
+            --sidebar-bg: #1e293b;
+            --sidebar-text: #cbd5e1;
+            --sidebar-hover: #334155;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --badge-bg: #e0e7ff;
+            --badge-text: #3730a3;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 20px -6px rgba(15, 23, 42, 0.12), 0 3px 8px -3px rgba(15, 23, 42, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .sidebar {
+            width: 280px;
+            background-color: var(--sidebar-bg);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+        .sidebar-header {
+            padding: 20px;
+            background-color: #0f172a;
+            border-bottom: 1px solid #334155;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .sidebar-header h1 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.4;
+            color: #f8fafc;
+        }
+        .sidebar-search-card {
+            margin: 14px -20px -4px;
+        }
+        .sidebar-search-wrap {
+            position: relative;
+            display: block;
+            border-left: 3px solid transparent;
+            background: #1e293b;
+            transition: background-color 0.18s, border-left-color 0.18s;
+        }
+        .sidebar-search-icon {
+            position: absolute;
+            top: 50%;
+            left: 20px;
+            width: 15px;
+            height: 15px;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            pointer-events: none;
+        }
+        .sidebar-search-input {
+            width: 100%;
+            height: 44px;
+            padding: 0 16px 0 48px;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            color: #e2e8f0;
+            font-size: 0.92rem;
+            outline: none;
+            transition: color 0.18s;
+        }
+        .sidebar-search-input::placeholder {
+            color: #94a3b8;
+        }
+        .sidebar-search-wrap:hover {
+            background: #334155;
+        }
+        .sidebar-search-wrap:focus-within {
+            background: #334155;
+            border-left-color: var(--primary-color);
+        }
+        .nav-links { list-style: none; padding: 10px 0; }
+        .nav-links li a {
+            display: block;
+            padding: 12px 20px;
+            color: var(--sidebar-text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        .nav-links li a:hover, .nav-links li a.active {
+            background-color: var(--sidebar-hover);
+            color: white;
+            border-left-color: var(--primary-color);
+        }
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px 40px;
+            scroll-behavior: smooth;
+        }
+        #contentRoot {
+            padding-bottom: 82vh;
+        }
+        .search-panel {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            padding: 28px 32px;
+            border-radius: 26px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 24px;
+            border: 1px solid rgba(226, 232, 240, 0.95);
+        }
+        .search-panel h2 {
+            font-size: 1.75rem;
+            margin-bottom: 18px;
+        }
+        .search-box {
+            width: 100%;
+            border: 1px solid #d7dfec;
+            border-radius: 22px;
+            padding: 18px 24px;
+            font-size: 1.2rem;
+            color: var(--text-main);
+            background: #fff;
+            margin-bottom: 12px;
+            outline: none;
+        }
+        .search-box:focus {
+            border-color: #b8c9f1;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+        }
+        .search-options {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-main);
+            font-size: 0.98rem;
+            margin-bottom: 14px;
+        }
+        .search-options input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary-color);
+        }
+        .toolbar {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+        .btn {
+            background-color: white;
+            border: 1px solid #d7dfec;
+            padding: 16px 24px;
+            border-radius: 22px;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--text-main);
+            transition: all 0.2s;
+            box-shadow: var(--shadow-sm);
+        }
+        .btn:hover {
+            background-color: #f8fbff;
+            border-color: #c5d3ee;
+        }
+        .search-status {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+        .notes-section {
+            background: var(--card-bg);
+            padding: 20px 25px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 30px;
+            border-left: 4px solid var(--primary-color);
+        }
+        .notes-section h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        .notes-section ul {
+            padding-left: 20px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+        .category-block {
+            margin-bottom: 42px;
+            scroll-margin-top: 30px;
+        }
+        .category-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: var(--text-main);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        details.chapter {
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: box-shadow 0.3s;
+        }
+        details.chapter:hover { box-shadow: var(--shadow-md); }
+        details.chapter > summary {
+            padding: 16px 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            user-select: none;
+            background-color: var(--card-bg);
+        }
+        details.chapter > summary::-webkit-details-marker { display: none; }
+        details.chapter > summary::before {
+            content: '▼';
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-right: 12px;
+            transition: transform 0.2s;
+        }
+        details.chapter:not([open]) > summary::before { transform: rotate(-90deg); }
+        details.chapter[open] > summary { border-bottom: 1px solid var(--border-color); }
+        .chapter-content {
+            padding: 14px 18px 16px;
+            background-color: #fafaf9;
+        }
+        .sub-chapter {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px 14px 11px;
+            margin-bottom: 10px;
+        }
+        .sub-chapter:last-child { margin-bottom: 0; }
+        .sub-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            gap: 16px;
+        }
+        .sub-id {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+        .time-badge {
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .sub-chapter ul {
+            list-style-type: disc;
+            padding-left: 18px;
+            color: var(--text-main);
+            line-height: 1.58;
+        }
+        .sub-chapter li + li { margin-top: 4px; }
+        .empty-topic { color: var(--text-muted); }
+        .hidden { display: none !important; }
+        mark {
+            background: rgba(255, 224, 102, 0.85);
+            color: inherit;
+            padding: 0 2px;
+            border-radius: 4px;
+        }
+        @media (max-width: 768px) {
+            body { flex-direction: column; height: auto; overflow: auto; }
+            .sidebar { width: 100%; max-height: 250px; }
+            .main-content { padding: 15px; }
+            .sidebar-header { position: relative; }
+            .sidebar-search-card { margin: 12px -20px -4px; }
+            .search-panel { padding: 22px 18px; border-radius: 18px; }
+            .search-box { font-size: 1rem; padding: 14px 16px; border-radius: 18px; }
+            .btn { padding: 14px 18px; border-radius: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1>价格行为大纲<br><span style="font-size: 0.85rem; font-weight: normal; color: #94a3b8;">1-52 中文翻译完整版</span></h1>
+            <div class="sidebar-search-card">
+                <div class="sidebar-search-wrap">
+                    <svg class="sidebar-search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M8.75 3.75a5 5 0 1 0 0 10a5 5 0 0 0 0-10Zm0-1.25a6.25 6.25 0 1 1 0 12.5a6.25 6.25 0 0 1 0-12.5Zm5.59 11.96l3.2 3.2l-.88.88l-3.2-3.2l.88-.88Z" fill="currentColor"/>
+                    </svg>
+                    <input id="sidebarSearchInput" class="sidebar-search-input" type="search" placeholder="搜索编号或关键词" aria-label="侧边栏搜索">
+                </div>
+            </div>
+        </div>
+        <ul id="navLinks" class="nav-links"></ul>
+    </aside>
+
+    <main class="main-content" id="main-content">
+        <section class="search-panel">
+            <h2>筛选与查看</h2>
+            <input id="searchInput" class="search-box" type="search" placeholder="输入编号或关键词，例如 14A">
+            <label class="search-options">
+                <input id="searchFullText" type="checkbox">
+                <span>搜索全文</span>
+            </label>
+            <div class="toolbar">
+                <button class="btn" type="button" id="expandBtn">展开全部</button>
+                <button class="btn" type="button" id="collapseBtn">收起子章节</button>
+                <button class="btn" type="button" id="clearBtn">清空搜索</button>
+            </div>
+            <div id="searchStatus" class="search-status">当前按标题搜索，显示全部内容。</div>
+        </section>
+
+        <section class="notes-section">
+            <h3>阅读说明</h3>
+            <ul id="notesList"></ul>
+        </section>
+
+        <div id="contentRoot"></div>
+    </main>
+
+    <script>
+        const DATA = {"title": "价格行为大纲 1-52 中文翻译", "notes": ["以下内容按原 PDF 的章节编号整理，并保留原始时长。", "常用缩写保留英文：TR（交易区间）、BO（突破）、PB（回调）、MTR（主要趋势反转）、S/R（支撑/阻力）、HL（更高低点）、LH（更低高点）。", "`BLSHS` 可理解为“低买、高卖、做短线”。"], "sections": [{"id": "cat-1", "title": "入门（01-07）", "chapters": [{"code": "01", "title": "术语", "subchapters": [{"code": "01", "duration": "33:42", "topics": []}]}, {"code": "02", "title": "图表基础与价格行为", "subchapters": [{"code": "02A", "duration": "29:17", "topics": ["图表：用途与类型", "市场：如何运作"]}, {"code": "02B", "duration": "32:28", "topics": ["成交量", "新闻"]}, {"code": "02C", "duration": "24:26", "topics": ["什么是价格行为？", "什么是痛苦交易（pain trade）？"]}, {"code": "02D", "duration": "28:30", "topics": ["K 线形态", "交易者都在讨论什么", "指标"]}]}, {"code": "03", "title": "外汇基础：如果你对外汇交易不感兴趣，可以跳过 03A-03E", "subchapters": [{"code": "03A", "duration": "17:37", "topics": ["什么是外汇市场？", "外汇交易时段", "杠杆、基本面"]}, {"code": "03B", "duration": "15:24", "topics": ["风险、成本、经纪商", "交易代码", "报价类型"]}, {"code": "03C", "duration": "13:48", "topics": ["一个点（pip）的价值", "外汇工作区", "期货还是外汇？"]}, {"code": "03D", "duration": "16:47", "topics": ["图表只是近似", "剥头皮交易与波段交易"]}, {"code": "03E", "duration": "10:50", "topics": ["保证金", "盈亏"]}]}, {"code": "04", "title": "我的交易设置", "subchapters": [{"code": "04", "duration": "6:57", "topics": []}]}, {"code": "05", "title": "程序化交易", "subchapters": [{"code": "05", "duration": "32:10", "topics": ["什么是程序化交易？", "高频交易", "虚假挂单（Spoofing）", "抢先交易与高频交易者"]}]}, {"code": "06", "title": "成功交易者的人格特质", "subchapters": [{"code": "06", "duration": "26:30", "topics": ["优秀交易者的特质", "做蠢事", "对不确定性感到自在"]}]}, {"code": "07", "title": "起步", "subchapters": [{"code": "07A", "duration": "34:44", "topics": ["错误信念", "什么是大局观？BLSH！", "图表类型、时间框架"]}, {"code": "07B", "duration": "18:43", "topics": ["如何起步并进阶", "情绪", "恐惧与贪婪", "不确定性"]}]}]}, {"id": "cat-2", "title": "图表分析（08-11）", "chapters": [{"code": "08", "title": "K 线、形态与信号K线", "subchapters": [{"code": "08A", "duration": "37:55", "topics": ["趋势K线与 TR K线", "信号K线与入场K线", "差的信号K线"]}, {"code": "08B", "duration": "30:52", "topics": ["反转K线", "多K线反转", "内包K线与外包K线"]}, {"code": "08C", "duration": "35:08", "topics": ["把紧密交易区间当作形态", "`ii` 形态与突破模式"]}, {"code": "08D", "duration": "34:07", "topics": ["什么是交易形态？", "弱形态，需要更多确认", "第二信号", "逆势交易需要强信号K线"]}]}, {"code": "09", "title": "回调与 K 线计数", "subchapters": [{"code": "09A", "duration": "49:51", "topics": ["什么是回调？", "什么是 K 线计数？"]}, {"code": "09B", "duration": "31:39", "topics": ["双顶空头旗形与双底多头旗形", "High 4 与 Low 4 连续反转"]}, {"code": "09C", "duration": "19:04", "topics": ["无尽回调", "更高与更低时间框架", "逆势交易者在 High 2 或 Low 2 出场"]}]}, {"code": "10", "title": "买压与卖压", "subchapters": [{"code": "10A", "duration": "17:42", "topics": ["什么是买压与卖压？", "缺口"]}, {"code": "10B", "duration": "10:54", "topics": ["交易区间", "通道"]}]}, {"code": "11", "title": "缺口", "subchapters": [{"code": "11A", "duration": "32:23", "topics": ["什么是缺口？"]}, {"code": "11B", "duration": "34:29", "topics": ["均线缺口K线", "衰竭缺口"]}, {"code": "11C", "duration": "25:52", "topics": ["微型缺口", "跳空开盘K线", "缺口意味着强势", "实体缺口（负缺口）"]}, {"code": "11D", "duration": "16:22", "topics": ["缺口常常引出趋势", "楼梯形走势"]}]}]}, {"id": "cat-3", "title": "市场循环（12-18）", "chapters": [{"code": "12", "title": "市场循环", "subchapters": [{"code": "12A", "duration": "43:28", "topics": ["市场循环的四个部分是什么？", "回调是通道的起点", "通道会演变成交易区间"]}, {"code": "12B", "duration": "27:50", "topics": ["市场循环：要么是趋势，要么是 TR", "惯性与 80% 法则", "定义 1：趋势、波段、走势腿"]}, {"code": "12C", "duration": "19:48", "topics": ["定义 2：回调", "定义 3：交易区间", "二元决策"]}]}, {"code": "13", "title": "Always In", "subchapters": [{"code": "13A", "duration": "23:46", "topics": ["始终是趋势或 TR", "Always In 的方向", "交易者方程式"]}, {"code": "13B", "duration": "25:19", "topics": ["Always In Long", "Always In Short"]}, {"code": "13C", "duration": "18:43", "topics": ["剥头皮交易与波段交易"]}]}, {"code": "14", "title": "趋势", "subchapters": [{"code": "14A", "duration": "27:07", "topics": ["什么是趋势？", "多头趋势需要更高低点", "空头趋势需要更低高点"]}, {"code": "14B", "duration": "28:37", "topics": ["看不清时，就按 TR 看", "突破是最强的趋势", "80% 法则：大多数反转都会失败"]}, {"code": "14C", "duration": "25:00", "topics": ["趋势的类型", "多头趋势与空头趋势", "陷阱与突破"]}, {"code": "14D", "duration": "31:28", "topics": ["开盘即趋势", "趋势化的交易区间", "宽通道趋势"]}, {"code": "14E", "duration": "32:52", "topics": ["紧密通道", "小回调趋势"]}]}, {"code": "15", "title": "突破", "subchapters": [{"code": "15A", "duration": "30:24", "topics": ["什么是突破？", "80% 法则：大多数突破都会失败", "反转本身也是一种突破", "交易区间意味着 BLSHS（低买、高卖、做短线）！"]}, {"code": "15B", "duration": "26:33", "topics": ["需要后续延续", "趋势总会尝试反转", "突破一开始可能很小"]}, {"code": "15C", "duration": "36:45", "topics": ["突破通常会有第二腿", "交易区间突破"]}, {"code": "15D", "duration": "27:08", "topics": ["第二腿陷阱", "强突破的迹象", "成功还是反转？"]}, {"code": "15E", "duration": "34:13", "topics": ["衰竭缺口还是测量缺口？", "较弱的 BO 会有更深的 PB", "BO 测试"]}, {"code": "15F", "duration": "19:37", "topics": ["失败的 BO：趋势恢复还是反转？"]}, {"code": "15G", "duration": "27:22", "topics": ["5 tick 陷阱与 11 pip 陷阱", "反做弱形态"]}, {"code": "15H", "duration": "42:40", "topics": ["意外大K线", "第二腿陷阱与衰竭", "放弃K线：次级反转"]}]}, {"code": "16", "title": "通道", "subchapters": [{"code": "16A", "duration": "42:30", "topics": ["通道由两条线构成", "画线需要两个点", "70% 法则"]}, {"code": "16B", "duration": "38:45", "topics": ["如何画通道", "外汇空头通道示例", "Emini 多头通道示例"]}, {"code": "16C", "duration": "30:29", "topics": ["新趋势开始于旧趋势之中", "更高时间框架", "反转与突破"]}, {"code": "16D", "duration": "28:04", "topics": ["通道的类型", "紧密与宽多头通道", "紧密与宽空头通道"]}, {"code": "16E", "duration": "40:00", "topics": ["演变成交易区间", "通道突破通常会失败", "顺着趋势的通道 BO"]}, {"code": "16F", "duration": "35:39", "topics": ["用限价单反做对线的测试", "趋势起始阶段的突破", "反转与突破失败", "宽通道还是交易区间（TR）？", "每个 TR 都有多头通道和空头通道"]}]}, {"code": "17", "title": "紧密通道与微通道", "subchapters": [{"code": "17A", "duration": "17:10", "topics": ["什么是紧密通道？", "什么是微通道？"]}, {"code": "17B", "duration": "39:40", "topics": ["紧密交易区间", "是突破还是高潮？"]}]}, {"code": "18", "title": "交易区间", "subchapters": [{"code": "18A", "duration": "36:32", "topics": ["回调与交易区间的定义", "典型特征：困惑、失望"]}, {"code": "18B", "duration": "26:19", "topics": ["TR 中包含买入和卖出形态", "BOM（突破模式）", "第二腿陷阱"]}, {"code": "18C", "duration": "43:47", "topics": ["趋势恢复，还是反转？", "是趋势，还是 TR 里的一腿？"]}, {"code": "18D", "duration": "30:12", "topics": ["紧密交易区间（TTR）", "台阶", "限价单市场（LOM）"]}, {"code": "18E", "duration": "34:19", "topics": ["什么是真空效应？", "反直觉逻辑：反做 BO"]}, {"code": "18F", "duration": "21:02", "topics": ["交易区间：不要赌突破", "突破并演变成趋势", "TR 的早期迹象"]}]}]}, {"id": "cat-4", "title": "支撑、阻力与基础形态（19-29）", "chapters": [{"code": "19", "title": "支撑与阻力", "subchapters": [{"code": "19A", "duration": "30:34", "topics": ["什么是支撑与阻力（S/R）？", "控制价格的是 S/R，不是新闻", "月线图要用月线级别止损", "S/R 通常很精确"]}, {"code": "19B", "duration": "31:52", "topics": ["哪种 S/R 最好？", "外汇的 S/R 不够精确", "示例"]}, {"code": "19C", "duration": "24:00", "topics": ["其他类型的 S/R", "整数关口", "S/R 清单"]}, {"code": "19D", "duration": "26:16", "topics": ["收盘买入，收盘卖出", "突破（BO）测试"]}, {"code": "19E", "duration": "23:57", "topics": ["最高收盘与最低收盘", "多头需要 HL，空头需要 LH", "50% 回调"]}]}, {"code": "20", "title": "测量移动", "subchapters": [{"code": "20A", "duration": "27:57", "topics": ["第一腿 = 第二腿"]}, {"code": "20B", "duration": "17:20", "topics": ["交易区间的高度", "突破的高度"]}]}, {"code": "21", "title": "反转", "subchapters": [{"code": "21A", "duration": "32:30", "topics": ["什么是反转？", "次级反转与主要趋势反转", "反转可以从突破开始"]}, {"code": "21B", "duration": "30:55", "topics": ["反转是最早的入场", "80% 法则", "杯柄形态"]}, {"code": "21C", "duration": "28:46", "topics": ["新手偏爱做反转", "买压与卖压", "嵌套形态"]}, {"code": "21D", "duration": "32:39", "topics": ["40% 胜率", "十根 K 线、两段走势（TBTL）", "大多数反转都是双顶或双底"]}]}, {"code": "22", "title": "主要趋势反转", "subchapters": [{"code": "22A", "duration": "38:27", "topics": ["什么是主要反转与次级反转？", "MTR 是最重要的反转形态"]}, {"code": "22B", "duration": "25:24", "topics": ["成功的 LH MTR"]}, {"code": "22C", "duration": "24:30", "topics": ["MAG（均线缺口K线）", "大多数顶部都是双顶"]}, {"code": "22D", "duration": "30:49", "topics": ["MTR 底部", "头肩反转", "失败的 MTR"]}]}, {"code": "23", "title": "终结旗形", "subchapters": [{"code": "23A", "duration": "20:14", "topics": ["什么是终结旗形？"]}, {"code": "23B", "duration": "27:25", "topics": ["小型终结旗形", "`ii` 终结旗形"]}]}, {"code": "24", "title": "楔形", "subchapters": [{"code": "24A", "duration": "32:09", "topics": ["什么是楔形？"]}, {"code": "24B", "duration": "31:53", "topics": ["楔形很少是完美的", "大多数通道都是楔形", "楔形的变体"]}, {"code": "24C", "duration": "23:13", "topics": ["差的楔形不是反转形态", "反转在旧趋势结束前就会开始", "在更小时间框架上更早入场"]}, {"code": "24D", "duration": "39:54", "topics": ["什么是抛物线楔形？", "强趋势里的楔形通常不够标准"]}, {"code": "24E", "duration": "15:44", "topics": ["失败的楔形"]}]}, {"code": "25", "title": "双顶与双底", "subchapters": [{"code": "25A", "duration": "40:22", "topics": ["什么是双顶或双底？", "为什么双顶与双底有效", "双顶和双底旗形"]}, {"code": "25B", "duration": "32:54", "topics": ["对支撑与阻力的测试", "失败的双顶与双底", "测量移动"]}]}, {"code": "26", "title": "三角形", "subchapters": [{"code": "26A", "duration": "32:53", "topics": ["三角形", "楔形", "反转还是延续（旗形）"]}, {"code": "26B", "duration": "19:51", "topics": ["扩张三角形", "看起来不好的形态"]}]}, {"code": "27", "title": "头肩形", "subchapters": [{"code": "27A", "duration": "29:34", "topics": ["头肩形是 MTR", "大多数头肩反转都是次级反转"]}, {"code": "27B", "duration": "31:49", "topics": ["市场抗拒改变", "止损被打到时会发生什么？"]}]}, {"code": "28", "title": "圆弧顶与圆弧底", "subchapters": [{"code": "28", "duration": "22:56", "topics": ["往往其实是别的形态"]}]}, {"code": "29", "title": "高潮", "subchapters": [{"code": "29A", "duration": "44:16", "topics": ["什么是高潮？"]}, {"code": "29B", "duration": "17:56", "topics": ["V 顶与 V 底"]}, {"code": "29C", "duration": "42:23", "topics": ["高潮反转", "缺口：衰竭缺口、测量缺口"]}, {"code": "29D", "duration": "33:18", "topics": ["连续高潮"]}, {"code": "29E", "duration": "24:47", "topics": ["由期权公司引发的高潮", "失败的连续高潮"]}]}]}, {"id": "cat-5", "title": "如何交易的前置知识（30-36）", "chapters": [{"code": "30", "title": "交易者方程式与概率", "subchapters": [{"code": "30A", "duration": "26:53", "topics": ["优势与完美交易", "交易者方程式"]}, {"code": "30B", "duration": "37:22", "topics": ["三个变量"]}, {"code": "30C", "duration": "39:33", "topics": ["Z 分数", "概率最重要"]}, {"code": "30D", "duration": "27:30", "topics": ["50% 回调", "BO 之后数学期望可能更好"]}, {"code": "30E", "duration": "36:43", "topics": ["70% - 90% 的概率！", "40 - 60 法则", "在 TR 顶部和底部附近，概率通常更高"]}]}, {"code": "31", "title": "波段交易与剥头皮", "subchapters": [{"code": "31A", "duration": "52:49", "topics": ["什么是波段交易和剥头皮？", "理想环境"]}, {"code": "31B", "duration": "22:47", "topics": ["波段交易意味着收益至少是风险的 2 倍"]}, {"code": "31C", "duration": "32:36", "topics": ["剥头皮不适合新手", "最小剥头皮空间"]}, {"code": "31D", "duration": "36:22", "topics": ["把波段单转成剥头皮单", "在强突破中剥头皮", "如果把剥头皮按波段管理，就会亏损"]}]}, {"code": "32", "title": "订单", "subchapters": [{"code": "32A", "duration": "38:26", "topics": ["Stop 单", "Limit 单", "Bracket 单", "市价单和其他订单"]}, {"code": "32B", "duration": "28:07", "topics": ["对大多数交易者来说，Stop 单更好", "熟练的交易者使用市价单和限价单", "TR 中的限价单市场与趋势"]}, {"code": "32C", "duration": "27:45", "topics": ["价格行为决定订单类型", "顺势与逆势的限价单", "在更小时间框架中更早入场"]}]}, {"code": "33", "title": "保护性止损", "subchapters": [{"code": "33A", "duration": "30:47", "topics": ["为什么要用止损？", "止损决定仓位大小"]}, {"code": "33B", "duration": "18:45", "topics": ["止损被打之后", "使用正确的止损"]}, {"code": "33C", "duration": "38:07", "topics": ["价格行为止损", "多头需要更高低点", "跟踪止损", "空头中的止损"]}, {"code": "33D", "duration": "35:18", "topics": ["趋势会尊重大回调", "前提改变就退出"]}, {"code": "33E", "duration": "29:05", "topics": ["宽止损"]}, {"code": "33F", "duration": "30:00", "topics": ["测量移动 / 其他 S/R", "小信号K线"]}, {"code": "33G", "duration": "36:47", "topics": ["保本止损与 BO 测试", "剥头皮交易者的止损"]}]}, {"code": "34", "title": "实际风险", "subchapters": [{"code": "34A", "duration": "23:00", "topics": ["交易者方程式与风险", "实际风险"]}, {"code": "34B", "duration": "31:51", "topics": ["实际风险太小没有意义", "用风险来寻找盈利目标"]}]}, {"code": "35", "title": "分批加仓", "subchapters": [{"code": "35A", "duration": "42:10", "topics": ["谁会分批加仓，为什么？", "在盈利仓位上加仓"]}, {"code": "35B", "duration": "22:04", "topics": ["在亏损仓位上加仓"]}, {"code": "35C", "duration": "30:25", "topics": ["示例策略：2 份仓位", "示例策略：4 份仓位"]}]}, {"code": "36", "title": "交易管理与止盈", "subchapters": [{"code": "36A", "duration": "21:28", "topics": ["管理是入场后的事", "“用别人的钱交易”从来不是真的"]}, {"code": "36B", "duration": "23:30", "topics": ["默认止盈方式"]}]}]}, {"id": "cat-6", "title": "交易价格行为形态（37-42）", "chapters": [{"code": "37", "title": "如何交易", "subchapters": [{"code": "37A", "duration": "43:45", "topics": ["市场可能做什么？", "如何交易总结"]}, {"code": "37B", "duration": "49:00", "topics": ["使用市场循环", "交易者方程式与 40 - 60 法则", "默认目标位"]}]}, {"code": "38", "title": "交易 MTR 顶部", "subchapters": [{"code": "38A", "duration": "24:54", "topics": ["顶部需要强空头", "需要最低目标位"]}, {"code": "38B", "duration": "24:11", "topics": ["提前规划如何止盈"]}, {"code": "38C", "duration": "36:00", "topics": ["Lower High 主要趋势反转"]}, {"code": "38D", "duration": "26:25", "topics": ["BO 之后概率更高"]}]}, {"code": "39", "title": "交易 MTR 底部", "subchapters": [{"code": "39A", "duration": "18:44", "topics": ["交易 MTR 底部", "预判可能的底部"]}, {"code": "39B", "duration": "32:21", "topics": ["次级反转", "没有最佳形态", "盈利目标"]}, {"code": "39C", "duration": "26:00", "topics": ["没有完美交易"]}, {"code": "39D", "duration": "29:52", "topics": ["跟踪止损", "开盘时的 MTR"]}]}, {"code": "40", "title": "在趋势后期入场", "subchapters": [{"code": "40A", "duration": "25:54", "topics": ["多头错失恐惧（FOMO）", "空头错失恐惧（FOMO）"]}, {"code": "40B", "duration": "21:37", "topics": ["趋势末端的高收盘与低收盘", "熊趋势中的收盘卖出", "牛趋势中的收盘买入"]}, {"code": "40C", "duration": "20:35", "topics": ["最后趋势K线", "放弃K线", "强空头 BO"]}, {"code": "40D", "duration": "22:26", "topics": ["失望的空头", "熊趋势末端被套的空头", "做收盘卖出的空头放弃"]}, {"code": "40E", "duration": "25:38", "topics": ["因为高潮而反做后期多头 BO", "AIS 意味着更可能继续下跌", "紧密 TR 也可能是 MTR", "因为高潮而反做后期空头 BO", "高潮总会在 S/R 处结束"]}]}, {"code": "41", "title": "交易突破", "subchapters": [{"code": "41A", "duration": "55:52", "topics": ["多头突破", "牛趋势中的收盘买入", "熊趋势中的收盘卖出"]}, {"code": "41B", "duration": "41:21", "topics": ["使用波段止损", "如果当前是通道，就按通道交易", "突破常常跟在陷阱之后", "在更小时间框架上更早入场"]}, {"code": "41C", "duration": "29:49", "topics": ["弱突破，然后进入 TR", "空头突破"]}, {"code": "41D", "duration": "31:37", "topics": ["止损管理", "如何卖出"]}]}, {"code": "42", "title": "交易高潮反转（失败突破）", "subchapters": [{"code": "42A", "duration": "42:44", "topics": ["弱 BO 意味着很快进入 TR", "BO 可能成功（MG，测量缺口）也可能失败（EG，衰竭缺口）", "强弱多头与空头"]}, {"code": "42B", "duration": "39:35", "topics": ["主要高潮反转", "微通道也可能是高潮"]}, {"code": "42C", "duration": "48:46", "topics": ["次级高潮反转"]}]}]}, {"id": "cat-7", "title": "交易通道与区间（43-47）", "chapters": [{"code": "43", "title": "交易紧密多头通道", "subchapters": [{"code": "43A", "duration": "39:34", "topics": ["什么是紧密多头通道？", "更高时间框架上的突破", "紧密空头通道可作为多头旗形"]}, {"code": "43B", "duration": "23:00", "topics": ["第一次反转通常只是次级反转"]}, {"code": "43C", "duration": "36:00", "topics": ["分批加仓", "空头能赚钱吗？"]}, {"code": "43D", "duration": "43:47", "topics": ["如何买入紧密多头通道", "止损与止盈", "紧密通道会演变成 TR"]}]}, {"code": "44", "title": "交易紧密空头通道", "subchapters": [{"code": "44A", "duration": "39:58", "topics": ["什么是紧密空头通道？", "更高时间框架上的突破", "紧密多头通道可作为空头旗形"]}, {"code": "44B", "duration": "27:00", "topics": ["第一次反转通常只是次级反转"]}, {"code": "44C", "duration": "34:33", "topics": ["分批加仓", "多头能赚钱吗？"]}, {"code": "44D", "duration": "44:03", "topics": ["如何卖出紧密空头通道", "止损与止盈", "紧密通道会演变成 TR"]}]}, {"code": "45", "title": "交易宽多头通道", "subchapters": [{"code": "45A", "duration": "30:05", "topics": ["什么是宽多头通道？", "往往包含交易区间", "往往持续数天", "在更高时间框架上通常是紧密通道"]}, {"code": "45B", "duration": "21:58", "topics": ["主要低点与次级低点", "有时甚至可能是 Always In Short！"]}, {"code": "45C", "duration": "37:06", "topics": ["反转很常见，但多数会失败", "尽早判断", "空头逢反弹卖出", "创出新高后延续性差"]}, {"code": "45D", "duration": "42:46", "topics": ["需要更高低点（HL）", "第二腿陷阱", "空头在宽多头通道里卖出", "多头在前高上方止盈"]}, {"code": "45E", "duration": "29:09", "topics": ["买入区", "在前高上方止盈", "50% 回调（PB）", "每个 TR 都是多头旗形", "演变成大 TR"]}]}, {"code": "46", "title": "交易宽空头通道", "subchapters": [{"code": "46A", "duration": "39:30", "topics": ["什么是宽空头通道？", "为什么在 5 分钟图上不常见？", "主要高点与次级高点"]}, {"code": "46B", "duration": "25:37", "topics": ["通道通常至少持续 3 天", "反转很常见，但大多数会失败", "尽早判断"]}, {"code": "46C", "duration": "23:27", "topics": ["空头卖出，但多头有时也可以买入", "有时会短暂进入 Always In Long"]}, {"code": "46D", "duration": "45:53", "topics": ["空头趋势需要更低高点", "第二腿陷阱", "多头在低点下方买入", "多头使用宽止损并分批加仓"]}, {"code": "46E", "duration": "29:27", "topics": ["卖出区", "50% 回调（PB）"]}]}, {"code": "47", "title": "在交易区间中交易", "subchapters": [{"code": "47A", "duration": "36:27", "topics": ["交易区间（TR）是宽的还是紧的？", "寻找交易区间的迹象"]}, {"code": "47B", "duration": "31:06", "topics": ["80% 法则", "这是 TR 里的腿，不是趋势", "在上半区买、在下半区卖"]}, {"code": "47C", "duration": "39:17", "topics": ["第二腿陷阱", "反做突破（押注其失败）", "如何在反转处入场", "宽止损与分批加仓"]}, {"code": "47D", "duration": "32:25", "topics": ["用限价单入场", "止盈", "对开盘价的后期测试", "紧密交易区间（TTR）", "最终会突破并走成趋势"]}]}]}, {"id": "cat-8", "title": "交易日内不同时段（48）", "chapters": [{"code": "48", "title": "交易开盘", "subchapters": [{"code": "48A", "duration": "44:53", "topics": ["一天的三个阶段", "开盘反转"]}, {"code": "48B", "duration": "30:55", "topics": ["为什么做开盘？", "最常见形态", "Stop 单更好", "最重要的规则"]}, {"code": "48C", "duration": "29:48", "topics": ["背景", "昨天是如何收盘的？"]}, {"code": "48D", "duration": "37:15", "topics": ["突破模式（BOM）", "首个 18 根 K 线区间的 BO"]}, {"code": "48E", "duration": "23:09", "topics": ["昨日高点或低点的 BO 失败", "对昨日区间 BO 的反转失败"]}, {"code": "48F", "duration": "27:15", "topics": ["跳空开盘", "早期旗形"]}, {"code": "48G", "duration": "38:47", "topics": ["寻找变化", "是趋势，还是 TR 里的一腿？"]}, {"code": "48H", "duration": "23:33", "topics": ["对支撑或阻力的后期测试", "80% 法则"]}, {"code": "48I", "duration": "15:13", "topics": ["关注 BO 和 TR，而不是通道"]}, {"code": "48J", "duration": "22:42", "topics": ["收盘买入，收盘卖出"]}, {"code": "48K", "duration": "21:24", "topics": ["多头陷阱与空头陷阱", "更高时间框架的支撑与阻力"]}]}]}, {"id": "cat-9", "title": "波段与剥头皮交易（49-50）", "chapters": [{"code": "49", "title": "波段交易示例", "subchapters": [{"code": "49A", "duration": "50:00", "topics": ["日内交易示例"]}, {"code": "49B", "duration": "35:34", "topics": ["日内交易示例"]}, {"code": "49C", "duration": "34:37", "topics": ["日内交易示例"]}, {"code": "49D", "duration": "39:46", "topics": ["日内交易示例"]}, {"code": "49E", "duration": "42:42", "topics": ["日内交易示例"]}, {"code": "49F", "duration": "30:20", "topics": ["当日线图处于 BTC 或 STC 时的日内交易", "当日线图处于微通道时的日内交易", "在 TR 中反做大趋势K线", "更高时间框架的支撑与阻力"]}]}, {"code": "50", "title": "剥头皮交易", "subchapters": [{"code": "50A", "duration": "37:34", "topics": ["交易区间（TR）就是限价单市场", "剥头皮交易者的性格"]}, {"code": "50B", "duration": "25:53", "topics": ["新手应避免剥头皮", "两个时间框架"]}, {"code": "50C", "duration": "43:15", "topics": ["用 ticks 寻找信号", "tick 背离", "跳空开盘K线"]}, {"code": "50D", "duration": "22:03", "topics": ["剥头皮示例"]}, {"code": "50E", "duration": "23:47", "topics": ["剥头皮示例"]}]}]}, {"id": "cat-10", "title": "亏损（51-52）", "chapters": [{"code": "51", "title": "因犯错而亏损", "subchapters": [{"code": "51A", "duration": "24:52", "topics": ["新手因心理因素和错误信念而亏损"]}, {"code": "51B", "duration": "33:24", "topics": ["糟糕的管理"]}, {"code": "51C", "duration": "22:49", "topics": ["避免大亏损的规则"]}, {"code": "51D", "duration": "32:00", "topics": ["正确的止损", "分批加仓会造成大亏损"]}]}, {"code": "52", "title": "当好交易变坏时的亏损", "subchapters": [{"code": "52A", "duration": "27:38", "topics": ["需要避免大亏损的规则", "所有趋势最终都会让交易者失望"]}, {"code": "52B", "duration": "30:00", "topics": ["如果前提改变，就改变交易方式", "被套的交易者"]}]}]}]};
+
+        const navLinksEl = document.getElementById('navLinks');
+        const notesListEl = document.getElementById('notesList');
+        const contentRoot = document.getElementById('contentRoot');
+        const mainContent = document.getElementById('main-content');
+        const searchInput = document.getElementById('searchInput');
+        const sidebarSearchInput = document.getElementById('sidebarSearchInput');
+        const searchFullText = document.getElementById('searchFullText');
+        const searchStatus = document.getElementById('searchStatus');
+        const expandBtn = document.getElementById('expandBtn');
+        const collapseBtn = document.getElementById('collapseBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        let sidebarSearchFocused = false;
+
+        function escapeHtml(text) {
+            return text
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function highlightText(text, query) {
+            const escaped = escapeHtml(text);
+            if (!query) return escaped;
+            const lower = text.toLowerCase();
+            const lowerQuery = query.toLowerCase();
+            let result = '';
+            let index = 0;
+            let found = lower.indexOf(lowerQuery, index);
+            while (found !== -1) {
+                result += escapeHtml(text.slice(index, found));
+                result += `<mark>${escapeHtml(text.slice(found, found + query.length))}</mark>`;
+                index = found + query.length;
+                found = lower.indexOf(lowerQuery, index);
+            }
+            result += escapeHtml(text.slice(index));
+            return result;
+        }
+
+        function render(query = '', fullText = false) {
+            document.title = DATA.title + ' - 完整版';
+            notesListEl.innerHTML = DATA.notes.map(note => `<li>${escapeHtml(note)}</li>`).join('');
+
+            const normalized = query.trim().toLowerCase();
+            const sectionStates = [];
+
+            DATA.sections.forEach(section => {
+                const renderedChapters = [];
+                let visibleChapterCount = 0;
+                let visibleSubCount = 0;
+
+                section.chapters.forEach(chapter => {
+                    const chapterSearch = `${chapter.code} ${chapter.title}`.toLowerCase();
+                    const chapterMatched = !normalized || chapterSearch.includes(normalized);
+                    const renderedSubs = [];
+                    let subMatches = 0;
+
+                    chapter.subchapters.forEach(sub => {
+                        const titleSearch = `${chapter.code} ${chapter.title} ${sub.code}`.toLowerCase();
+                        const fullSearch = `${titleSearch} ${sub.topics.join(' ')}`.toLowerCase();
+                        const subMatched = !normalized || (fullText ? fullSearch.includes(normalized) : titleSearch.includes(normalized));
+                        if (!subMatched && !chapterMatched) return;
+
+                        subMatches += 1;
+                        const topicsHtml = sub.topics.length
+                            ? sub.topics.map(topic => `<li>${fullText ? highlightText(topic, normalized) : escapeHtml(topic)}</li>`).join('')
+                            : '<li class="empty-topic">本节未列出进一步要点</li>';
+
+                        renderedSubs.push(`
+                            <div class="sub-chapter">
+                                <div class="sub-header">
+                                    <span class="sub-id">${highlightText(sub.code, normalized)}</span>
+                                    <span class="time-badge">${escapeHtml(sub.duration)}</span>
+                                </div>
+                                <ul>${topicsHtml}</ul>
+                            </div>
+                        `);
+                    });
+
+                    if (!chapterMatched && subMatches === 0) return;
+
+                    visibleChapterCount += 1;
+                    visibleSubCount += renderedSubs.length;
+                    renderedChapters.push(`
+                        <details class="chapter">
+                            <summary>${highlightText(`${chapter.code} ${chapter.title}`, normalized)}</summary>
+                            <div class="chapter-content">
+                                ${renderedSubs.join('')}
+                            </div>
+                        </details>
+                    `);
+                });
+
+                const visible = renderedChapters.length > 0;
+                sectionStates.push({
+                    id: section.id,
+                    title: section.title,
+                    visible,
+                    chapterCount: visibleChapterCount,
+                    subCount: visibleSubCount,
+                    html: visible ? `
+                        <section id="${section.id}" class="category-block">
+                            <h2 class="category-title">${highlightText(section.title, normalized)}</h2>
+                            ${renderedChapters.join('')}
+                        </section>
+                    ` : ''
+                });
+            });
+
+            contentRoot.innerHTML = sectionStates.map(section => section.html).join('');
+            navLinksEl.innerHTML = sectionStates.map(section => `
+                <li class="${section.visible ? '' : 'hidden'}">
+                    <a href="#${section.id}" data-target="${section.id}">${escapeHtml(section.title)}</a>
+                </li>
+            `).join('');
+
+            bindNavClicks();
+            refreshActiveSection();
+
+            const visibleSections = sectionStates.filter(section => section.visible);
+            const chapterCount = visibleSections.reduce((sum, section) => sum + section.chapterCount, 0);
+            const subCount = visibleSections.reduce((sum, section) => sum + section.subCount, 0);
+            const modeLabel = fullText ? '全文' : '标题';
+
+            if (!normalized) {
+                searchStatus.textContent = `当前按${modeLabel}搜索，显示全部内容。`;
+            } else {
+                searchStatus.textContent = `当前按${modeLabel}搜索“${query}”，匹配到 ${visibleSections.length} 个分类、${chapterCount} 个章节、${subCount} 个子章节。`;
+            }
+        }
+
+        function bindNavClicks() {
+            const links = navLinksEl.querySelectorAll('a[data-target]');
+            links.forEach(link => {
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    const id = link.dataset.target;
+                    const target = document.getElementById(id);
+                    if (!target) return;
+                    const mainRect = mainContent.getBoundingClientRect();
+                    const targetRect = target.getBoundingClientRect();
+                    const nextTop = mainContent.scrollTop + (targetRect.top - mainRect.top) - 8;
+                    mainContent.scrollTo({ top: Math.max(0, nextTop), behavior: 'smooth' });
+                    setActiveNav(id);
+                    requestAnimationFrame(() => setActiveNav(id));
+                    window.setTimeout(refreshActiveSection, 280);
+                    window.setTimeout(() => setActiveNav(id), 420);
+                });
+            });
+        }
+
+        function setActiveNav(id) {
+            navLinksEl.querySelectorAll('a').forEach(link => {
+                link.classList.toggle('active', !sidebarSearchFocused && link.dataset.target === id);
+            });
+        }
+
+        function refreshActiveSection() {
+            const visibleSections = Array.from(contentRoot.querySelectorAll('.category-block'));
+            const navTargets = Array.from(navLinksEl.querySelectorAll('a[data-target]'));
+            if (sidebarSearchFocused) {
+                navTargets.forEach(link => link.classList.remove('active'));
+                return;
+            }
+            if (!visibleSections.length) {
+                navTargets.forEach(link => link.classList.remove('active'));
+                return;
+            }
+
+            const containerRect = mainContent.getBoundingClientRect();
+            let bestId = visibleSections[0].id;
+            let bestDistance = Number.POSITIVE_INFINITY;
+
+            visibleSections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                const distance = Math.abs(rect.top - containerRect.top - 100);
+                if (distance < bestDistance) {
+                    bestDistance = distance;
+                    bestId = section.id;
+                }
+            });
+
+            setActiveNav(bestId);
+        }
+
+        function toggleAll(openState) {
+            contentRoot.querySelectorAll('details.chapter').forEach(detail => {
+                if (openState) detail.setAttribute('open', '');
+                else detail.removeAttribute('open');
+            });
+        }
+
+        function applySearch() {
+            if (sidebarSearchInput.value !== searchInput.value) {
+                sidebarSearchInput.value = searchInput.value;
+            }
+            render(searchInput.value, searchFullText.checked);
+        }
+
+        searchInput.addEventListener('input', applySearch);
+        sidebarSearchInput.addEventListener('input', () => {
+            if (searchInput.value !== sidebarSearchInput.value) {
+                searchInput.value = sidebarSearchInput.value;
+            }
+            applySearch();
+        });
+        sidebarSearchInput.addEventListener('focus', () => {
+            sidebarSearchFocused = true;
+            navLinksEl.querySelectorAll('a').forEach(link => link.classList.remove('active'));
+        });
+        sidebarSearchInput.addEventListener('blur', () => {
+            sidebarSearchFocused = false;
+            refreshActiveSection();
+        });
+        searchFullText.addEventListener('change', applySearch);
+        expandBtn.addEventListener('click', () => toggleAll(true));
+        collapseBtn.addEventListener('click', () => toggleAll(false));
+        clearBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            sidebarSearchInput.value = '';
+            applySearch();
+        });
+        mainContent.addEventListener('scroll', refreshActiveSection, { passive: true });
+
+        render();
+    </script>
+</body>
+</html>
